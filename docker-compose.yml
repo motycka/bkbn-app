@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  magic-cards-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: magic-cards-app
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount data directory for H2 database persistence
+      - ./data:/app/data
+      # Mount logs directory
+      - ./logs:/app/logs
+    environment:
+      # Override default configuration for container environment
+      - SPRING_DATASOURCE_URL=jdbc:h2:file:/app/data/magic_card_db
+      - SPRING_H2_CONSOLE_SETTINGS_WEB-ALLOW-OTHERS=true
+      - LOGGING_FILE_NAME=/app/logs/magic-cards.log
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - magic-cards-network
+
+networks:
+  magic-cards-network:
+    driver: bridge

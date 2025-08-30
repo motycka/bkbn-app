@@ -1,0 +1,73 @@
+### Magic Cards API Test Requests
+
+### 1. Start a new card retrieval operation
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cardNames": ["Lightning Bolt", "Black Lotus", "Time Walk"]
+}
+
+### 2. Start another operation with different cards
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cardNames": ["Mox Ruby", "Ancestral Recall", "Timetwister"]
+}
+
+### 3. Get all cards
+GET http://localhost:8080/api/cards
+
+### 4. Get all operations
+GET http://localhost:8080/api/operations
+
+### 5. Get specific operation by ID
+GET http://localhost:8080/api/operations/2
+
+### 6. Test with many cards (stress test)
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+
+{
+  "cardNames": [
+    "Lightning Bolt",
+    "Counterspell",
+    "Giant Growth",
+    "Dark Ritual",
+    "Healing Salve",
+    "Fireball",
+    "Terror",
+    "Disenchant",
+    "Stone Rain",
+    "Birds of Paradise"
+  ]
+}
+
+### 7. Test with empty card list
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+
+{
+  "cardNames": []
+}
+
+### 8. Test with non-existent card names (existing ones should still be processed)
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+Accept: application/json
+
+{
+  "cardNames": ["NonExistentCard1", "NonExistentCard2", "Counterspell"]
+}
+
+### 9. Test with duplicate card names
+POST http://localhost:8080/api/cards
+Content-Type: application/json
+
+{
+  "cardNames": ["Lightning Bolt", "Lightning Bolt", "Counterspell"]
+}
+

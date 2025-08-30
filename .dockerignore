@@ -1,0 +1,39 @@
+# Ignore build outputs
+build/
+target/
+*.jar
+*.war
+
+# Ignore Git
+.git
+.gitignore
+
+# Ignore IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore temporary files
+*.tmp
+*.log
+logs/
+
+# Ignore data directory (will be volume mounted)
+data/
+
+# Ignore documentation and non-essential files
+*.md
+docs/
+
+# Ignore Docker files themselves
+Dockerfile*
+docker-compose*
+
+# Ignore Gradle wrapper JAR (we copy it explicitly)
+gradle/wrapper/gradle-wrapper.jar
