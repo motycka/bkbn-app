@@ -23,15 +23,6 @@ fun notFoundError(
     httpStatus = HttpStatus.NOT_FOUND
 )
 
-fun badRequestError(
-    why: String,
-    exception: Throwable?
-) = ApplicationError(
-    message = "Bad Request: $why",
-    exception = exception,
-    httpStatus = HttpStatus.BAD_REQUEST
-)
-
 fun internalServerError(
     why: String,
     exception: Throwable?

@@ -63,8 +63,6 @@ logging:
       total-size-cap: 100MB
 
 application:
-  download-max-cards: 5
-
   # Scryfall rate limit is 10 requests per second, so 100 ms delay between requests,
   # but to demonstrate the asynchronous processing, we set it to 1000 ms
   download-delay-ms: 1000
@@ -72,4 +70,4 @@ application:
 scryfall:
   api:
     url: https://api.scryfall.com
-    user-agent: Motycka-App/1.0
+    user-agent: Motycka-BKBN-App/1.0

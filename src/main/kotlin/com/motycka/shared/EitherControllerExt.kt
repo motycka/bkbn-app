@@ -6,11 +6,12 @@ import org.springframework.http.ResponseEntity
 
 fun <T> Either<ApplicationError, T>.toResponseEntity(
     successStatus: HttpStatus = HttpStatus.OK
-): ResponseEntity<T> {
+): ResponseEntity<Any> {
     return when (this) {
         is Either.Left -> {
             val httpStatus = value.httpStatus ?: HttpStatus.INTERNAL_SERVER_ERROR
-            ResponseEntity.status(httpStatus).build()
+            val errorResponse = value.toErrorResponse()
+            ResponseEntity.status(httpStatus).body(errorResponse)
         }
         is Either.Right -> ResponseEntity.status(successStatus).body(value)
     }

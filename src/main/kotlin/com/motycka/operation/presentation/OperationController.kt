@@ -16,14 +16,14 @@ class OperationController(
 ) {
 
     @GetMapping
-    fun getCardOperations(): ResponseEntity<List<OperationResponse>> {
+    fun getCardOperations(): ResponseEntity<Any> {
         return operationService.getOperations().toResponseEntity()
     }
 
     @GetMapping("/{$OPERATION_ID}")
     fun getCardOperation(
         @PathVariable(OPERATION_ID) operationId: OperationId,
-    ): ResponseEntity<OperationResponse> {
+    ): ResponseEntity<Any> {
         return operationService.getOperation(operationId).toResponseEntity()
     }
 

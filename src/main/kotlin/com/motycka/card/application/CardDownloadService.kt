@@ -2,14 +2,15 @@ package com.motycka.card.application
 
 import arrow.core.Either
 import arrow.core.raise.either
+import arrow.core.right
 import com.motycka.card.infrastructure.CardRepository
+import com.motycka.card.presentation.CardOperationResponse
 import com.motycka.card.presentation.CardRequest
-import com.motycka.shared.ApplicationError
-import com.motycka.shared.applicationError
 import com.motycka.operation.application.GetCardOperationsByOperationIdUseCase
 import com.motycka.operation.application.GetProcessingOperationsByAgeUseCase
 import com.motycka.operation.application.NewOperationUseCase
-import com.motycka.operation.domain.OperationId
+import com.motycka.shared.ApplicationError
+import com.motycka.shared.applicationError
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
@@ -34,7 +35,7 @@ class CardDownloadService internal constructor(
         }
     }
 
-    fun startCardDownloads(cardRequest: CardRequest): Either<ApplicationError, OperationId> = either {
+    fun startCardDownloads(cardRequest: CardRequest): Either<ApplicationError, CardOperationResponse> = either {
         val cardsIds = getOrCreateCards(cardRequest.cardNames).bind()
         val operationId = newOperation(cardIds = cardsIds).bind()
 
@@ -44,7 +45,9 @@ class CardDownloadService internal constructor(
         cardDownloadWorker.queueCardsForProcessing(cardOperations)
         cardDownloadWorker.startWorkerIfNotRunning()
 
-        operationId
+        return CardOperationResponse(
+            operationId = operationId
+        ).right()
     }
 
 

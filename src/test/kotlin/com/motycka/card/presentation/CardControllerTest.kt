@@ -43,7 +43,7 @@ class CardControllerTest : FreeSpec({
 
                 every {
                     cardDownloadService.startCardDownloads(cardRequest = request)
-                } returns Fixtures.OPERATION_ID.right()
+                } returns CardOperationResponse(operationId = Fixtures.OPERATION_ID).right()
 
                 mockMvc.perform(
                     post("/api/cards")
@@ -51,7 +51,7 @@ class CardControllerTest : FreeSpec({
                         .content(objectMapper.writeValueAsString(request))
                 )
                     .andExpect(status().isCreated)
-                    .andExpect(content().string(Fixtures.OPERATION_ID.toString()))
+                    .andExpect(content().string("""{"operationId":1}"""))
 
                 verify(exactly = 1) {
                     cardDownloadService.startCardDownloads(cardRequest = request)
@@ -93,7 +93,10 @@ class CardControllerTest : FreeSpec({
                         .content(objectMapper.writeValueAsString(request))
                 )
                     .andExpect(status().isInternalServerError)
-                // TODO verify full response content
+                    .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(jsonPath("$.traceId").exists())
+                    .andExpect(jsonPath("$.message").value("Oh no! Something went wrong."))
+                    .andExpect(jsonPath("$.httpStatus").value(500))
 
                 verify(exactly = 1) {
                     cardDownloadService.startCardDownloads(cardRequest = request)
@@ -141,6 +144,10 @@ class CardControllerTest : FreeSpec({
 
                 mockMvc.perform(get("/api/cards"))
                     .andExpect(status().isInternalServerError)
+                    .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(jsonPath("$.traceId").exists())
+                    .andExpect(jsonPath("$.message").value("Oh no! Something went wrong."))
+                    .andExpect(jsonPath("$.httpStatus").value(500))
 
                 verify(exactly = 1) {
                     cardService.getAllCards()

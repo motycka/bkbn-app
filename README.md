@@ -231,16 +231,8 @@ I made several improvements to make the API more RESTful and user-friendly:
 3. **Added operation listing**: `GET /operations` to track all processing operations
 4. **Improved response structure**: Consistent JSON structure with proper HTTP status codes
 
-## Notable Design Decisions and Trade-offs
+## Architectural Decisions Trade-offs
 
-### Architectural Strengths
-1. **Functional Error Handling**: Comprehensive, type-safe error management
-2. **Clean Architecture**: Well-separated concerns enabling independent evolution
-3. **Strong Typing**: Value objects and domain types preventing primitive obsession
-4. **Comprehensive Testing**: High coverage with modern testing practices
-5. **Async Processing**: Robust background processing respecting external API limits
-
-### Design Trade-offs Made
 1. **Single Worker Thread**: Simplified concurrency model vs. parallel processing complexity
 2. **In-Memory Queue**: Simple implementation vs. persistent queue durability
 3. **H2 Database**: Easy development setup vs. production database features
@@ -293,6 +285,11 @@ There's an intentional dependency between card and operation domains, handled th
 
 # Start the application
 ./gradlew bootRun
+```
+
+or 
+```sh
+docker compose up
 ```
 
 ### API Usage

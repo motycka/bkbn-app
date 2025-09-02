@@ -1,8 +1,8 @@
 package com.motycka.card.presentation
 
+import arrow.core.Either
 import com.motycka.card.application.CardDownloadService
 import com.motycka.card.application.CardService
-import com.motycka.operation.domain.OperationId
 import com.motycka.shared.toResponseEntity
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -18,14 +18,23 @@ class CardController(
 
     @PostMapping
     fun postCards(
-        @RequestBody cardRequest: CardRequest,
-    ): ResponseEntity<OperationId> {
-        return cardDownloadService.startCardDownloads(cardRequest = cardRequest)
-            .toResponseEntity(HttpStatus.CREATED)
+        @RequestBody request: CardRequest,
+    ): ResponseEntity<Any> {
+        return when (val result = validateCardRequest(request)) {
+            is Either.Right -> {
+                cardDownloadService.startCardDownloads(cardRequest = request)
+                    .toResponseEntity(HttpStatus.CREATED)
+            }
+            is Either.Left -> {
+                val errors = result.value.map { it.message }
+                ResponseEntity.badRequest().body(mapOf("errors" to errors))
+            }
+
+        }
     }
 
     @GetMapping
-    fun getCards(): ResponseEntity<List<CardDetailResponse>> {
+    fun getCards(): ResponseEntity<Any> {
         return cardService.getAllCards()
             .toResponseEntity(HttpStatus.OK)
     }

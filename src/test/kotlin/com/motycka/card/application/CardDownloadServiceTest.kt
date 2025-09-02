@@ -3,6 +3,7 @@ package com.motycka.card.application
 import arrow.core.left
 import arrow.core.right
 import com.motycka.card.infrastructure.CardRepository
+import com.motycka.card.presentation.CardOperationResponse
 import com.motycka.card.presentation.CardRequest
 import com.motycka.operation.application.GetCardOperationsByOperationIdUseCase
 import com.motycka.operation.application.GetProcessingOperationsByAgeUseCase
@@ -77,7 +78,12 @@ class CardDownloadServiceTest : FreeSpec({
                 every { cardDownloadWorker.queueCardsForProcessing(cardOperations = any()) } just Runs
                 every { cardDownloadWorker.startWorkerIfNotRunning() } just Runs
 
-                service.startCardDownloads(cardRequest = cardRequest).shouldBeRight(operationId)
+                service.startCardDownloads(cardRequest = cardRequest)
+                    .shouldBeRight(
+                        CardOperationResponse(
+                            operationId = operationId
+                        )
+                    )
 
                 verify(exactly = 1) {
                     cardDownloadWorker.queueCardsForProcessing(cardOperations = cardOperations)
